@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/headless-button";
 import { Input } from "@/components/ui/headless-input";
 import { ScrollArea } from "@/components/ui/headless-scroll-area";
 import { Avatar, AvatarFallback } from "@/components/ui/headless-avatar";
+import { MessageReactions } from "@/components/MessageReactions";
 import { ClientOnly } from "@/components/ClientOnly";
 
 interface ChatAreaProps {
@@ -16,10 +17,11 @@ interface ChatAreaProps {
 
 export function ChatArea({ selectedProjectId, selectedChannelId }: ChatAreaProps) {
   const [newMessage, setNewMessage] = useState('');
+  const [messages, setMessages] = useState(mockMessages);
   
   const project = mockProjects.find(p => p.id === selectedProjectId);
   const channel = project?.channels.find(c => c.id === selectedChannelId);
-  const messages = mockMessages.filter(m => m.channelId === selectedChannelId);
+  const filteredMessages = messages.filter(m => m.channelId === selectedChannelId);
 
   if (!project || !channel) {
     return (
@@ -51,6 +53,59 @@ export function ChatArea({ selectedProjectId, selectedChannelId }: ChatAreaProps
     }
   };
 
+  const handleReact = (messageId: string, emoji: string) => {
+    setMessages(prevMessages => 
+      prevMessages.map(msg => {
+        if (msg.id !== messageId) return msg;
+        
+        const reactions = msg.reactions || [];
+        const existingReaction = reactions.find(r => r.emoji === emoji);
+        
+        if (existingReaction) {
+          // Add current user to existing reaction
+          const userAlreadyReacted = existingReaction.users.some(u => u.id === 'current-user');
+          if (!userAlreadyReacted) {
+            existingReaction.users.push({ id: 'current-user', name: 'You' });
+            existingReaction.count++;
+          }
+        } else {
+          // Create new reaction
+          reactions.push({
+            emoji,
+            users: [{ id: 'current-user', name: 'You' }],
+            count: 1
+          });
+        }
+        
+        return { ...msg, reactions };
+      })
+    );
+  };
+
+  const handleRemoveReaction = (messageId: string, emoji: string) => {
+    setMessages(prevMessages => 
+      prevMessages.map(msg => {
+        if (msg.id !== messageId) return msg;
+        
+        const reactions = (msg.reactions || [])
+          .map(reaction => {
+            if (reaction.emoji === emoji) {
+              const updatedUsers = reaction.users.filter(u => u.id !== 'current-user');
+              return {
+                ...reaction,
+                users: updatedUsers,
+                count: updatedUsers.length
+              };
+            }
+            return reaction;
+          })
+          .filter(reaction => reaction.count > 0);
+        
+        return { ...msg, reactions };
+      })
+    );
+  };
+
   return (
     <div className="flex-1 flex flex-col bg-background">
       {/* Chat Header */}
@@ -72,14 +127,14 @@ export function ChatArea({ selectedProjectId, selectedChannelId }: ChatAreaProps
       {/* Messages Area */}
       <ScrollArea className="flex-1 px-6 py-4">
         <div className="space-y-4">
-          {messages.map((message, index) => {
+          {filteredMessages.map((message, index) => {
             const isConsecutive = 
               index > 0 && 
-              messages[index - 1].author.name === message.author.name &&
-              messages[index - 1].timestamp === message.timestamp;
+              filteredMessages[index - 1].author.name === message.author.name &&
+              filteredMessages[index - 1].timestamp === message.timestamp;
 
             return (
-              <div key={message.id} className={`flex ${isConsecutive ? 'mt-1' : 'mt-4'}`}>
+              <div key={message.id} className={`group flex ${isConsecutive ? 'mt-1' : 'mt-4'}`}>
                 {!isConsecutive && (
                   <Avatar className="h-8 w-8 mr-3 flex-shrink-0">
                     <AvatarFallback className={`text-xs font-semibold ${
@@ -134,6 +189,14 @@ export function ChatArea({ selectedProjectId, selectedChannelId }: ChatAreaProps
                       </div>
                     ))}
                   </div>
+                  
+                  <MessageReactions
+                    messageId={message.id}
+                    reactions={message.reactions || []}
+                    currentUserId="current-user"
+                    onReact={handleReact}
+                    onRemoveReaction={handleRemoveReaction}
+                  />
                 </div>
               </div>
             );
