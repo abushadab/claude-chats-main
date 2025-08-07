@@ -1,9 +1,9 @@
 "use client"
 
-import { Hash, Plus, Users } from "lucide-react";
+import { Hash, Plus } from "lucide-react";
 import { mockProjects, mockRecentUsers } from "@/data/mockData";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Button } from "@/components/ui/headless-button";
+import { ScrollArea } from "@/components/ui/headless-scroll-area";
 
 interface ChannelsSidebarProps {
   selectedProjectId: string;

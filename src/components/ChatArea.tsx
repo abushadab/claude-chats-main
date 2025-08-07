@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Hash, Users, Send, Paperclip, Smile } from "lucide-react";
 import { mockMessages, mockProjects } from "@/data/mockData";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/headless-button";
+import { Input } from "@/components/ui/headless-input";
+import { ScrollArea } from "@/components/ui/headless-scroll-area";
+import { Avatar, AvatarFallback } from "@/components/ui/headless-avatar";
 import { ClientOnly } from "@/components/ClientOnly";
 
 interface ChatAreaProps {
