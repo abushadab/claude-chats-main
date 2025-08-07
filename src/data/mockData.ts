@@ -15,6 +15,15 @@ export interface Project {
   channels: Channel[];
 }
 
+export interface MessageReaction {
+  emoji: string;
+  users: Array<{
+    id: string;
+    name: string;
+  }>;
+  count: number;
+}
+
 export interface Message {
   id: string;
   content: string;
@@ -25,6 +34,7 @@ export interface Message {
   };
   timestamp: string;
   channelId: string;
+  reactions?: MessageReaction[];
 }
 
 export interface RecentUser {
@@ -79,6 +89,18 @@ export const mockMessages: Message[] = [
     },
     timestamp: '9:42 AM',
     channelId: 'c2',
+    reactions: [
+      {
+        emoji: '👍',
+        users: [{ id: 'u2', name: 'Alex Rodriguez' }, { id: 'u3', name: 'Mike Johnson' }],
+        count: 2
+      },
+      {
+        emoji: '🚀',
+        users: [{ id: 'current-user', name: 'You' }],
+        count: 1
+      }
+    ],
   },
   {
     id: 'm2',
@@ -90,6 +112,13 @@ export const mockMessages: Message[] = [
     },
     timestamp: '9:43 AM',
     channelId: 'c2',
+    reactions: [
+      {
+        emoji: '❤️',
+        users: [{ id: 'u1', name: 'Sarah Chen' }],
+        count: 1
+      }
+    ],
   },
   {
     id: 'm3',
@@ -123,6 +152,18 @@ export const mockMessages: Message[] = [
     },
     timestamp: '9:47 AM',
     channelId: 'c1',
+    reactions: [
+      {
+        emoji: '☀️',
+        users: [{ id: 'u1', name: 'Sarah Chen' }, { id: 'u3', name: 'Mike Johnson' }, { id: 'current-user', name: 'You' }],
+        count: 3
+      },
+      {
+        emoji: '💪',
+        users: [{ id: 'u4', name: 'Emma Davis' }],
+        count: 1
+      }
+    ],
   },
   {
     id: 'm6',
@@ -145,5 +186,17 @@ export const mockMessages: Message[] = [
     },
     timestamp: '9:50 AM',
     channelId: 'c7',
+    reactions: [
+      {
+        emoji: '🎉',
+        users: [{ id: 'u1', name: 'Sarah Chen' }, { id: 'u2', name: 'Alex Rodriguez' }],
+        count: 2
+      },
+      {
+        emoji: '🔥',
+        users: [{ id: 'current-user', name: 'You' }],
+        count: 1
+      }
+    ],
   },
 ];

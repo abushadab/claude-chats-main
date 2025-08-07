@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/headless-sidebar"
 import { AppSidebar } from "@/components/AppSidebar"
 import { ChannelsSidebar } from "@/components/ChannelsSidebar"
 import { ChatArea } from "@/components/ChatArea"

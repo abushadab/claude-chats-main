@@ -11,7 +11,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/components/ui/sidebar";
+} from "@/components/ui/headless-sidebar";
 import { mockProjects } from "@/data/mockData";
 
 interface AppSidebarProps {
